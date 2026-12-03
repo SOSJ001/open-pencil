@@ -59,6 +59,7 @@ export function mergeDocumentChanges(
             before: (previous.collectionOrder ?? next.collectionOrder)?.before ?? [],
             after: (next.collectionOrder ?? previous.collectionOrder)?.after ?? []
           }
-        : null
+        : null,
+    renames: [...previous.renames, ...next.renames]
   }
 }
