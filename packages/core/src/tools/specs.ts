@@ -29,11 +29,21 @@ export const createSpec = defineTool({
     parent: v.optional(v.pipe(v.string(), v.description('Parent ID; the current page if omitted'))),
     x: v.optional(layoutPosition('X in the parent; right of its content if omitted')),
     y: v.optional(layoutPosition('Y in the parent; level with its content if omitted')),
-    width: v.optional(layoutLength('Width; 720 if omitted'))
+    width: v.optional(layoutLength('Width; 720 if omitted')),
+    design_system: v.optional(
+      v.pipe(
+        v.boolean(),
+        v.description(
+          'A DESIGN.md: the Markdown opens with front matter whose colors, typography, rounded, ' +
+            'spacing, and motion are imported into the variables and text styles and rewritten ' +
+            'as they change'
+        )
+      )
+    )
   }),
-  execute: async (figma, { markdown, ...options }) => {
+  execute: async (figma, { markdown, design_system: designSystem, ...options }) => {
     try {
-      const spec = await new OpenPencilAPI(figma).createSpec(markdown, options)
+      const spec = await new OpenPencilAPI(figma).createSpec(markdown, { ...options, designSystem })
       return { id: spec.id }
     } catch (error) {
       return toolFailure(error)
